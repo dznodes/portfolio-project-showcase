@@ -18,16 +18,16 @@ const projects: Project[] = [
   { n: "06", name: "IP Color Mapper", kind: "Web App", desc: "Visualize IP addresses as colors and musical tones", href: "https://ip-color-mapper.replit.app/", img: "ip-color-mapper.png" },
   { n: "07", name: "BookLens", kind: "Web App", desc: "Turn your bookshelf into a digital library with AI", href: "https://book-shelf-scan--demo.replit.app/", img: "bookshelf-scan.png" },
   { n: "08", name: "CalcuttaButter", kind: "Web App", desc: "Real-time Calcutta auction platform for sports tournaments, live bidding, and automatic payouts.", href: "https://calcuttabutter.com/", img: "calcuttabutter.png" },
+  { n: "09", name: "UXFeedback", kind: "Web App", desc: "Real users, real feedback before you ship. Collect bug reports, suggestions, and screen reactions for your app.", href: "https://uxfeedbackapp.com/", img: "ux-feedback-app.png" },
 ];
 
 type Prototype = { n: string; name: string; kind: string; desc: string };
 const prototypes: Prototype[] = [
   { n: "P01", name: "BetterBudgets", kind: "FinTech", desc: "Gamified personal budgeting app with Plaid bank sync and algorithms that detect wasteful spending, subscription creep, and hidden fees." },
   { n: "P02", name: "Chip & Chair", kind: "Sports Tech", desc: "Mobile-first web app for running Chips-format pool tournaments with live table queues, automatic pairings, and director controls." },
-  { n: "P03", name: "UX Feedback App", kind: "Product Tool", desc: "Lightweight feedback capture tool for collecting structured user experience insights directly inside web applications." },
-  { n: "P04", name: "Plain-Language Genome Explorer", kind: "AI / Science", desc: "Interactive explorer that translates complex genomic data and variant findings into clear, plain-English explanations." },
-  { n: "P05", name: "Duplicate Rack Mapper", kind: "Billiards Tool", desc: "Visual mapping tool for comparing rack patterns, break layouts, and duplicate table setups." },
-  { n: "P06", name: "SmoothTide AI", kind: "AI Workflow", desc: "AI-assisted workflow and planning prototype designed to turn complex operational decisions into clear next steps." },
+  { n: "P03", name: "Plain-Language Genome Explorer", kind: "AI / Science", desc: "Interactive explorer that translates complex genomic data and variant findings into clear, plain-English explanations." },
+  { n: "P04", name: "Duplicate Rack Mapper", kind: "Billiards Tool", desc: "Visual mapping tool for comparing rack patterns, break layouts, and duplicate table setups." },
+  { n: "P05", name: "SmoothTide AI", kind: "AI Workflow", desc: "AI-assisted workflow and planning prototype designed to turn complex operational decisions into clear next steps." },
 ];
 
 const log = ["Checkout is 9 steps. Why?", "Too many modals. Again.", "Dark patterns spotted on page 3.", "Where do users go after step 2?", "This form asks way too much."];
@@ -106,7 +106,7 @@ function Hero() {
 }
 
 function About() {
-  const stats = [["20+", "Years in Tech Leadership"], ["20+", "V1 Client Prototypes Built"], ["8", "Live Web Products Shipped"]];
+  const stats = [["20+", "Years in Tech Leadership"], ["20+", "V1 Client Prototypes Built"], ["9", "Live Web Products Shipped"]];
   return (
     <section id="about" className="bg-[#141414] text-[#F2EFE9] py-24 md:py-32">
       <div className="max-w-[1320px] mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14">
@@ -181,7 +181,7 @@ function Projects() {
       <div className="max-w-[1320px] mx-auto px-5 md:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <Reveal><Label>Selected Work</Label><h2 className="font-display text-5xl md:text-7xl mt-5 leading-[0.92]">Featured<br />Projects<span className="text-[#F25C05]">.</span></h2></Reveal>
-          <Reveal delay={0.1}><p className="font-mono text-xs uppercase tracking-widest text-[#141414]/55 max-w-xs">08 products. Prototyped, shipped, and live on the open web.</p></Reveal>
+          <Reveal delay={0.1}><p className="font-mono text-xs uppercase tracking-widest text-[#141414]/55 max-w-xs">09 products. Prototyped, shipped, and live on the open web.</p></Reveal>
         </div>
         <div className="grid md:grid-cols-2 gap-5 mb-5">
           {projects.slice(0, 2).map((p, i) => <Reveal key={p.n} delay={i * 0.1}><Card p={p} big /></Reveal>)}
@@ -200,7 +200,7 @@ function Projects() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="font-mono text-xs uppercase tracking-widest text-[#141414]/55 max-w-xs">
-                06 working prototypes built on Replit. Live demos available on request.
+                05 working prototypes built on Replit. Live demos available on request.
               </p>
             </Reveal>
           </div>
