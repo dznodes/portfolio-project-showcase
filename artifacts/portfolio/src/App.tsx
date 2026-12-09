@@ -25,6 +25,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/projects/pool-hall-site-map" component={PoolHallMap} />
+        <Route path="/projects/site-selection" component={PoolHallMap} />
         <Route path="/newsletter" component={Newsletter} />
         <Route path="/newsletter/radical-misalignment" component={RadicalMisalignment} />
         <Route component={NotFound} />

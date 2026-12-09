@@ -11,7 +11,7 @@ const MAP = `${B}projects/pool-hall-site-map/index.html`;
 type Project = { n: string; name: string; kind: string; desc: string; href: string; img: string; internal?: boolean; featured?: boolean };
 const projects: Project[] = [
   { n: "01", name: "Ospri", kind: "Web App", desc: "Airport Rides Simplified", href: "https://ospriapp.com/", img: "ospri.png", featured: true },
-  { n: "02", name: "Pool Hall Site Map", kind: "Interactive Map", desc: "Interactive site-selection map analyzing St. Augustine ZIP demographics, income, growth, and pool hall gaps.", href: "/projects/pool-hall-site-map", img: "pool-hall-site-map.png", internal: true, featured: true },
+  { n: "02", name: "Site Selection Studio", kind: "Interactive Demo", desc: "Describe any site-selection objective in plain English to generate an interactive demographic, competitor, and corridor map. Includes a live St. Augustine pool hall example.", href: "/projects/pool-hall-site-map", img: "pool-hall-site-map.png", internal: true, featured: true },
   { n: "03", name: "PagePlayer", kind: "Web App", desc: "Listen To The Web", href: "https://page-player.replit.app/", img: "pageplayer.png" },
   { n: "04", name: "PolicyNuts", kind: "Web App", desc: "Crowdfunding Democracy", href: "https://policynuts.com/", img: "policynuts.png" },
   { n: "05", name: "WebRingo", kind: "Web App", desc: "A new webring model for rediscovering the open web.", href: "https://webringo.io/", img: "webringo.png" },
@@ -147,7 +147,7 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         <p className="mt-2 text-[#141414]/70 leading-relaxed flex-1">{p.desc}</p>
         <div className="mt-5 flex items-center justify-between gap-3 flex-wrap">
           <span className="font-mono text-xs uppercase tracking-widest flex items-center gap-1.5 group-hover:text-[#F25C05] transition-colors">
-            {p.internal ? "Launch interactive map" : "Visit project"} <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            {p.internal ? "Try interactive demo" : "Visit project"} <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </span>
         </div>
       </div>
