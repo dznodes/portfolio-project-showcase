@@ -20,6 +20,16 @@ const projects: Project[] = [
   { n: "08", name: "CalcuttaButter", kind: "Web App", desc: "Real-time Calcutta auction platform for sports tournaments, live bidding, and automatic payouts.", href: "https://calcuttabutter.com/", img: "calcuttabutter.png" },
 ];
 
+type Prototype = { n: string; name: string; kind: string; desc: string };
+const prototypes: Prototype[] = [
+  { n: "P01", name: "BetterBudgets", kind: "FinTech", desc: "Gamified personal budgeting app with Plaid bank sync and algorithms that detect wasteful spending, subscription creep, and hidden fees." },
+  { n: "P02", name: "Chip & Chair", kind: "Sports Tech", desc: "Mobile-first web app for running Chips-format pool tournaments with live table queues, automatic pairings, and director controls." },
+  { n: "P03", name: "UX Feedback App", kind: "Product Tool", desc: "Lightweight feedback capture tool for collecting structured user experience insights directly inside web applications." },
+  { n: "P04", name: "Plain-Language Genome Explorer", kind: "AI / Science", desc: "Interactive explorer that translates complex genomic data and variant findings into clear, plain-English explanations." },
+  { n: "P05", name: "Duplicate Rack Mapper", kind: "Billiards Tool", desc: "Visual mapping tool for comparing rack patterns, break layouts, and duplicate table setups." },
+  { n: "P06", name: "SmoothTide AI", kind: "AI Workflow", desc: "AI-assisted workflow and planning prototype designed to turn complex operational decisions into clear next steps." },
+];
+
 const log = ["Checkout is 9 steps. Why?", "Too many modals. Again.", "Dark patterns spotted on page 3.", "Where do users go after step 2?", "This form asks way too much."];
 
 function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
@@ -178,6 +188,55 @@ function Projects() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-5">
           {projects.slice(2).map((p, i) => <Reveal key={p.n} delay={i * 0.06} className="lg:col-span-2"><Card p={p} /></Reveal>)}
+        </div>
+
+        <div className="mt-20 pt-14 border-t border-[#141414]/15">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <Reveal>
+              <Label>Lab & Experiments</Label>
+              <h3 className="font-display text-3xl md:text-5xl mt-4 leading-[0.95]">
+                V1 Prototypes<span className="text-[#F25C05]">.</span>
+              </h3>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="font-mono text-xs uppercase tracking-widest text-[#141414]/55 max-w-xs">
+                06 working prototypes built on Replit. Live demos available on request.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {prototypes.map((proto, i) => (
+              <Reveal key={proto.n} delay={i * 0.05}>
+                <div
+                  data-testid={`card-prototype-${proto.n}`}
+                  className="h-full flex flex-col bg-[#FBFAF8] border border-[#141414]/15 rounded-[3px] p-5 md:p-6 hover:border-[#141414] transition-colors"
+                >
+                  <div className="flex justify-between items-center font-mono text-[11px] uppercase tracking-[0.18em] text-[#141414]/55">
+                    <span>{proto.n}</span>
+                    <span>{proto.kind}</span>
+                  </div>
+                  <h4 className="font-display text-2xl mt-3 leading-tight">{proto.name}</h4>
+                  <p className="mt-2.5 text-sm md:text-[15px] text-[#141414]/70 leading-relaxed flex-1">
+                    {proto.desc}
+                  </p>
+                  <div className="mt-5 pt-4 border-t border-[#141414]/10 flex items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#141414]/55 flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#F25C05]" />
+                      V1 Prototype
+                    </span>
+                    <a
+                      href="#contact"
+                      data-testid={`link-demo-${proto.n}`}
+                      className="font-mono text-[11px] uppercase tracking-widest hover:text-[#F25C05] transition-colors flex items-center gap-1"
+                    >
+                      Request demo <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
