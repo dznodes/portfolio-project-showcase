@@ -7,7 +7,7 @@ const upcoming = [
   {
     n: "Issue 002",
     title: "Why Most Forms Fail",
-    desc: "Why digital forms quietly bleed trust and conversion — and seven practical rules for fixing them.",
+    desc: "Why digital forms quietly bleed trust and conversion, and seven practical rules for fixing them.",
   },
   {
     n: "Issue 003",
@@ -113,7 +113,7 @@ export default function Newsletter() {
             <div className="md:col-span-8">
               <h2 className="font-display text-3xl md:text-4xl group-hover:text-[#F25C05] transition-colors">Radical Misalignment</h2>
               <p className="mt-3 text-[#141414]/75 leading-relaxed">
-                Everyone in your coalition is quietly pointed somewhere else. The question isn't how to make them all agree — it's how to build something that moves anyway.
+                Everyone in your coalition is quietly pointed somewhere else. The question isn't how to make them all agree. It's how to build something that moves anyway.
               </p>
               <span className="inline-flex items-center gap-1.5 mt-4 font-mono text-xs uppercase tracking-widest group-hover:text-[#F25C05]">
                 Read essay <ArrowUpRight className="w-4 h-4" />

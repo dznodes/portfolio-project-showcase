@@ -102,7 +102,7 @@ export default function PoolHallMap() {
 
         <h1 className="text-sm truncate">
           <span className="font-display text-[13px] tracking-wide uppercase">Site Selection Studio</span>
-          <span className="hidden md:inline text-white/50"> — Plain-English Site Analysis</span>
+          <span className="hidden md:inline text-white/50"> · Plain-English Site Analysis</span>
         </h1>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -197,7 +197,7 @@ export default function PoolHallMap() {
               >
                 <div className="space-y-1">
                   <div className="font-mono text-[11px] uppercase tracking-widest text-[#F25C05]">
-                    Custom Prompt Preview — Parsed Criteria
+                    Custom Prompt Preview · Parsed Criteria
                   </div>
                   <p className="text-xs md:text-sm text-[#141414]/80 leading-relaxed">
                     This portfolio demo ships with the pre-computed <strong>St. Augustine Pool Hall</strong> dataset below to show what a generated site-selection map looks like in action. Your prompt would assemble{" "}
@@ -253,7 +253,7 @@ export default function PoolHallMap() {
         )}
         <iframe
           src={SRC}
-          title="Site Selection Studio — Interactive Map Output"
+          title="Site Selection Studio: Interactive Map Output"
           className="w-full block border-0 bg-[#F2EFE9]"
           style={{ height: promptOpen ? "82vh" : "calc(100vh - 90px)", minHeight: "680px" }}
           data-testid="iframe-map"

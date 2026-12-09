@@ -30,16 +30,16 @@ export default function RadicalMisalignment() {
 
         <div className="mt-10 space-y-6 text-lg leading-[1.75] text-[#141414]/85">
           <p>
-            Nobody achieves anything significant alone. Every worthwhile endeavor — a business, a friendship, a creative project — requires a coalition. The problem is that every person in that coalition is quietly pointing somewhere else.
+            Nobody achieves anything significant alone. Every worthwhile endeavor (a business, a friendship, a creative project) requires a coalition. The problem is that every person in that coalition is quietly pointing somewhere else.
           </p>
           <p>
-            Self A has a vision of the future. In it, she is financially independent, free to travel, generous, finally comfortable — living the life her friend Eric seems to already have. To get there, she needs others. She needs Self B, Self C, a whole cast of collaborators.
+            Self A has a vision of the future. In it, she is financially independent, free to travel, generous, and finally comfortable, living the life her friend Eric seems to already have. To get there, she needs others. She needs Self B, Self C, a whole cast of collaborators.
           </p>
           <p>
-            But Self B has his own vision. He also wants to be financially independent, free to travel, generous, finally comfortable. And — crucially — still a step ahead of Self A. He doesn't <em>need</em> Self A, but he's willing to help, a little, when it's convenient. He likes Self A as his scrappy, striving friend. He would be quietly unsettled by Self A as his equal.
+            But Self B has his own vision. He also wants to be financially independent, free to travel, generous, and finally comfortable. And, crucially, still a step ahead of Self A. He doesn't <em>need</em> Self A, but he's willing to help, a little, when it's convenient. He likes Self A as his scrappy, striving friend. He would be quietly unsettled by Self A as his equal.
           </p>
           <p>
-            This is the quagmire. It's not malice. It's structure. Everyone's vision of success is slightly — sometimes radically — incompatible with everyone else's. And the energy required to reach any version of success is finite. It can only be spent efficiently when it's focused. When it fragments across competing futures, it dissipates.
+            This is the quagmire. It's not malice. It's structure. Everyone's vision of success is slightly, and sometimes radically, incompatible with everyone else's. And the energy required to reach any version of success is finite. It can only be spent efficiently when it's focused. When it fragments across competing futures, it dissipates.
           </p>
 
           <blockquote className="my-10 border-l-4 border-[#F25C05] pl-6 py-2 font-display text-2xl md:text-3xl leading-snug text-[#141414]">
@@ -56,13 +56,13 @@ export default function RadicalMisalignment() {
           </div>
 
           <p>
-            Think of the classic game of pickup sticks. Each stick is a person. Each stick points in two directions: past and future. Drop them on a table and they scatter — no two perfectly parallel, a few nearly aligned but not quite.
+            Think of the classic game of pickup sticks. Each stick is a person. Each stick points in two directions: past and future. Drop them on a table and they scatter, no two perfectly parallel, a few nearly aligned but not quite.
           </p>
 
           <figure className="my-10 bg-[#FBFAF8] border border-[#141414]/15 rounded-[3px] overflow-hidden">
             <img
               src={`${B}images/pickup-sticks.png`}
-              alt="A box of pickup sticks next to a scattered pile — perfectly ordered in the box, chaotic on the table."
+              alt="A box of pickup sticks next to a scattered pile: perfectly ordered in the box, chaotic on the table."
               className="w-full h-auto block"
             />
             <figcaption className="px-5 py-4 border-t border-[#141414]/15 font-mono text-xs text-[#141414]/65 leading-relaxed">
@@ -72,10 +72,10 @@ export default function RadicalMisalignment() {
           </figure>
 
           <p>
-            In the box, they were perfectly ordered, all pointing the same direction. But nobody's happy in the box. Conversely, scattered on the table, they are free to pursue their own paths of self-actualization — but they feel stuck, not liking their past, dreaming of a future self <em>if only this would happen, or that would happen.</em>
+            In the box, they were perfectly ordered, all pointing the same direction. But nobody's happy in the box. Conversely, scattered on the table, they are free to pursue their own paths of self-actualization, yet they feel stuck, not liking their past, dreaming of a future self <em>if only this would happen, or that would happen.</em>
           </p>
           <p>
-            Without alignment and coordination, those hopes will never come true. But how do you achieve this when everyone wants different things — not only for themselves, but for everyone else too?
+            Without alignment and coordination, those hopes will never come true. But how do you achieve this when everyone wants different things, not only for themselves, but for everyone else too?
           </p>
 
           <div className="pt-8">
@@ -84,10 +84,10 @@ export default function RadicalMisalignment() {
           </div>
 
           <p>
-            This isn't just a personal problem. It's the central design challenge of any organization, any product, any relationship. In business, the only durable path forward is what might be called <strong>win-win alignment</strong> — not a single shared vision, but a negotiated overlap. Each party understands what the others actually want (not what they say they want), and is willing to bend slightly toward a shared frame without abandoning their own direction. The sticks don't all point the same way — but they form a loose bundle, moving roughly together.
+            This isn't just a personal problem. It's the central design challenge of any organization, any product, any relationship. In business, the only durable path forward is what might be called <strong>win-win alignment</strong>: not a single shared vision, but a negotiated overlap. Each party understands what the others actually want (not what they say they want), and is willing to bend slightly toward a shared frame without abandoning their own direction. The sticks don't all point the same way, but they form a loose bundle, moving roughly together.
           </p>
           <p>
-            The same principle applies in product design. I can build an app to help users be more effective — but it will have bugs, and it won't be designed exactly the way any particular user would have designed it. One user wants more automation. Another wants less. Some don't want technology in the loop at all. Most want the price lower. A few don't care about price. No single version of the app satisfies everyone, and chasing full satisfaction guarantees paralysis.
+            The same principle applies in product design. I can build an app to help users be more effective, though it will have bugs, and it won't be designed exactly the way any particular user would have designed it. One user wants more automation. Another wants less. Some don't want technology in the loop at all. Most want the price lower. A few don't care about price. No single version of the app satisfies everyone, and chasing full satisfaction guarantees paralysis.
           </p>
           <p>
             The question, then, isn't <em>how do I get everyone to want what I want?</em> That's a fantasy. The real question is: <em>how do I design for alignment without demanding sameness?</em>
@@ -96,7 +96,7 @@ export default function RadicalMisalignment() {
             I know where I want to go. I know I can't get there alone. And I know that almost everyone I need to bring with me is quietly headed somewhere else.
           </p>
           <p>
-            The work is learning to build a coalition that moves — even when no two sticks point in exactly the same direction.
+            The work is learning to build a coalition that moves, even when no two sticks point in exactly the same direction.
           </p>
         </div>
 

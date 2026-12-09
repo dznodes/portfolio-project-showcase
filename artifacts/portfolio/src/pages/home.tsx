@@ -77,7 +77,7 @@ function Hero() {
           </h1>
           <motion.div initial={{ opacity: 0.95, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4 }}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-[#141414]/80">
-              Not about adding more. About removing friction — turning complex ideas into digital products people actually enjoy using.
+              Not about adding more. About removing friction, turning complex ideas into digital products people actually enjoy using.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" data-testid="button-view-projects" className="group flex items-center gap-2 bg-[#141414] text-[#F2EFE9] font-mono text-xs uppercase tracking-widest px-6 py-4 rounded-[3px] hover:bg-[#F25C05] transition-colors">View Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></a>
@@ -194,7 +194,7 @@ function Writing() {
             <div className="md:col-span-3 font-mono text-xs uppercase tracking-widest text-[#F25C05]">Issue 001</div>
             <div className="md:col-span-8">
               <h3 className="font-display text-3xl md:text-5xl group-hover:text-[#F25C05] transition-colors">Radical Misalignment</h3>
-              <p className="mt-4 text-lg text-[#141414]/70 max-w-2xl leading-relaxed">Everyone in your coalition is quietly pointed somewhere else. The question isn't how to make them all agree — it's how to build something that moves anyway.</p>
+              <p className="mt-4 text-lg text-[#141414]/70 max-w-2xl leading-relaxed">Everyone in your coalition is quietly pointed somewhere else. The question isn't how to make them all agree. It's how to build something that moves anyway.</p>
             </div>
             <ArrowUpRight className="md:col-span-1 w-8 h-8 justify-self-end group-hover:text-[#F25C05] transition-colors" />
           </Link>
