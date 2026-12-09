@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Download, Linkedin, Github, FileText, Check } from "lucide-react";
+import { useSubmitContact } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 
 const B = import.meta.env.BASE_URL;
@@ -206,6 +207,7 @@ function Writing() {
 
 function Contact() {
   const { toast } = useToast();
+  const submitContact = useSubmitContact();
   const [f, setF] = useState({ name: "", email: "", message: "" });
   const [err, setErr] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
@@ -213,13 +215,25 @@ function Contact() {
     e.preventDefault();
     const x: Record<string, string> = {};
     if (f.name.trim().length < 2) x.name = "Tell me your name.";
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) x.email = "That email doesn't look right.";
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) x.email = "That email doesn't look right.";
     if (f.message.trim().length < 10) x.message = "A little more detail, please (10+ characters).";
     setErr(x);
     if (Object.keys(x).length) return;
-    setSent(true);
-    toast({ title: "Message received", description: `Thanks, ${f.name.split(" ")[0]}. I'll reply within two business days.` });
-    setF({ name: "", email: "", message: "" });
+    const firstName = f.name.trim().split(" ")[0];
+    submitContact.mutate(
+      { data: { name: f.name.trim(), email: f.email.trim(), message: f.message.trim() } },
+      {
+        onSuccess: () => {
+          setSent(true);
+          toast({ title: "Message received", description: `Thanks, ${firstName}. I'll reply within two business days.` });
+          setF({ name: "", email: "", message: "" });
+        },
+        onError: () => {
+          setErr({ form: "Could not send your message right now. Please try again." });
+          toast({ title: "Something went wrong", description: "Please try sending your message again.", variant: "destructive" });
+        },
+      },
+    );
   };
   const field = "w-full bg-transparent border-b border-white/25 py-3 text-lg outline-none focus:border-[#F25C05] transition-colors placeholder:text-white/30";
   const socials = [
@@ -266,7 +280,8 @@ function Contact() {
                 <textarea rows={4} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className={`${field} resize-none`} placeholder="What are we building?" data-testid="input-message" />
                 {err.message && <p className="font-mono text-xs text-[#F25C05] mt-2">{err.message}</p>}
               </div>
-              <button type="submit" data-testid="button-submit" className="group flex items-center gap-2 bg-[#F25C05] text-[#FBFAF8] font-mono text-xs uppercase tracking-widest px-7 py-4 rounded-[3px] hover:bg-[#FBFAF8] hover:text-[#141414] transition-colors">Send Message <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
+              {err.form && <p className="font-mono text-xs text-[#F25C05]">{err.form}</p>}
+              <button type="submit" disabled={submitContact.isPending} data-testid="button-submit" className="group flex items-center gap-2 bg-[#F25C05] text-[#FBFAF8] font-mono text-xs uppercase tracking-widest px-7 py-4 rounded-[3px] hover:bg-[#FBFAF8] hover:text-[#141414] disabled:opacity-60 transition-colors">{submitContact.isPending ? "Sending..." : "Send Message"} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
             </form>
           )}
         </Reveal>

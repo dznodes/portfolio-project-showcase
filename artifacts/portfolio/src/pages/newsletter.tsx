@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { useSubscribeNewsletter } from "@workspace/api-client-react";
 
 const upcoming = [
   {
@@ -16,19 +17,35 @@ const upcoming = [
 ];
 
 export default function Newsletter() {
+  const subscribeNewsletter = useSubscribeNewsletter();
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribedMessage, setSubscribedMessage] = useState("");
   const [error, setError] = useState("");
 
   const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+    const trimmed = email.trim();
+    if (!/^\S+@\S+\.\S+$/.test(trimmed)) {
       setError("Please enter a valid email address.");
       return;
     }
     setError("");
-    setSubscribed(true);
-    setEmail("");
+    subscribeNewsletter.mutate(
+      { data: { email: trimmed } },
+      {
+        onSuccess: (res) => {
+          setSubscribedMessage(
+            res.alreadySubscribed
+              ? "You're already on the list. Watch your inbox for the next issue."
+              : "You're on the list. No spam, unsubscribe any time.",
+          );
+          setEmail("");
+        },
+        onError: () => {
+          setError("Could not subscribe right now. Please try again.");
+        },
+      },
+    );
   };
 
   return (
@@ -54,12 +71,12 @@ export default function Newsletter() {
 
         <div className="mt-10 p-6 md:p-8 bg-[#FBFAF8] border border-[#141414]/15 rounded-[3px]">
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#141414]/55">Subscribe by email</div>
-          {subscribed ? (
+          {subscribedMessage ? (
             <div className="mt-4 flex items-center gap-3 text-sm font-mono">
               <span className="w-7 h-7 bg-[#F25C05] text-[#FBFAF8] grid place-items-center rounded-[3px]">
                 <Check className="w-4 h-4" />
               </span>
-              <span>You're on the list. No spam, unsubscribe any time.</span>
+              <span>{subscribedMessage}</span>
             </div>
           ) : (
             <form onSubmit={handleSubscribe} noValidate className="mt-4 flex flex-col sm:flex-row gap-3">
@@ -72,14 +89,15 @@ export default function Newsletter() {
               />
               <button
                 type="submit"
-                className="bg-[#141414] text-[#F2EFE9] font-mono text-xs uppercase tracking-widest px-6 py-3 rounded-[3px] hover:bg-[#F25C05] transition-colors cursor-pointer"
+                disabled={subscribeNewsletter.isPending}
+                className="bg-[#141414] text-[#F2EFE9] font-mono text-xs uppercase tracking-widest px-6 py-3 rounded-[3px] hover:bg-[#F25C05] disabled:opacity-60 transition-colors cursor-pointer"
               >
-                Subscribe
+                {subscribeNewsletter.isPending ? "Subscribing..." : "Subscribe"}
               </button>
             </form>
           )}
           {error && <p className="mt-2 font-mono text-xs text-[#F25C05]">{error}</p>}
-          {!subscribed && <p className="mt-3 font-mono text-[11px] text-[#141414]/50">No spam. Unsubscribe any time.</p>}
+          {!subscribedMessage && <p className="mt-3 font-mono text-[11px] text-[#141414]/50">No spam. Unsubscribe any time.</p>}
         </div>
 
         <section className="mt-16">
