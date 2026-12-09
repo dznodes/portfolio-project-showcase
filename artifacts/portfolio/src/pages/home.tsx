@@ -188,7 +188,7 @@ function Writing() {
     <section id="writing" className="border-y border-[#141414]/15 bg-[#FBFAF8] py-24 md:py-32">
       <div className="max-w-[1320px] mx-auto px-5 md:px-8">
         <Reveal><Label>Writing</Label></Reveal>
-        <Reveal delay={0.1}><div className="mt-6 border-y-4 border-double border-[#141414] py-4 text-center font-display text-4xl md:text-7xl">The UX Gazette</div></Reveal>
+        <Reveal delay={0.1}><div className="mt-6 border-y-4 border-double border-[#141414] py-4 text-center font-display text-4xl md:text-7xl">The Newsletter</div></Reveal>
         <Reveal delay={0.2}>
           <Link href="/newsletter/radical-misalignment" data-testid="link-issue-001" className="group grid md:grid-cols-12 gap-6 mt-12 py-8 border-b border-[#141414]/15">
             <div className="md:col-span-3 font-mono text-xs uppercase tracking-widest text-[#F25C05]">Issue 001</div>

@@ -1,6 +1,6 @@
 # Joseph Dwyer — Portfolio Project Showcase
 
-Personal portfolio website for Joseph Dwyer (`josephdwyer.me`) featuring selected web applications, V1 prototypes, essays from The UX Gazette, and the interactive Pool Hall Site Map hosted live as a featured project.
+Personal portfolio website for Joseph Dwyer (`josephdwyer.me`) featuring selected web applications, V1 prototypes, essays from The Newsletter, and the interactive Site Selection Studio hosted live as a featured project.
 
 ## Run & Operate
 
@@ -16,7 +16,7 @@ Personal portfolio website for Joseph Dwyer (`josephdwyer.me`) featuring selecte
 
 ## Where things live
 
-- `artifacts/portfolio/src/pages/home.tsx` — Portfolio homepage (Hero, About + UX Margin Log, Featured Projects including Pool Hall Site Map, The UX Gazette, Contact)
+- `artifacts/portfolio/src/pages/home.tsx` — Portfolio homepage (Hero, About + UX Margin Log, Featured Projects including Site Selection Studio, The Newsletter, Contact)
 - `artifacts/portfolio/src/pages/pool-hall-map.tsx` — Dedicated interactive viewer route (`/projects/pool-hall-site-map`) with back navigation and fullscreen launch
 - `artifacts/portfolio/public/projects/pool-hall-site-map/` — Self-contained Pool Hall Site Map web files (`index.html`, `style.css`, `app.js`, `data.js`)
 - `artifacts/portfolio/public/images/` — Portrait and project thumbnails

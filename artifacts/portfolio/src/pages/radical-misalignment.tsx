@@ -19,7 +19,7 @@ export default function RadicalMisalignment() {
 
       <article className="max-w-[820px] mx-auto px-5 md:px-8 py-14 md:py-20">
         <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#141414]/60">
-          <span className="text-[#F25C05]">The UX Gazette · Issue 001</span>
+          <span className="text-[#F25C05]">The Newsletter · Issue 001</span>
           <span>·</span>
           <span>Personal Essay</span>
           <span>·</span>
@@ -102,7 +102,7 @@ export default function RadicalMisalignment() {
 
         <div className="mt-16 pt-8 border-t border-[#141414]/15 flex items-center justify-between font-mono text-xs uppercase tracking-widest">
           <Link href="/newsletter" className="inline-flex items-center gap-2 hover:text-[#F25C05] transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to The UX Gazette
+            <ArrowLeft className="w-4 h-4" /> Back to The Newsletter
           </Link>
           <span className="text-[#141414]/50">Issue 001</span>
         </div>

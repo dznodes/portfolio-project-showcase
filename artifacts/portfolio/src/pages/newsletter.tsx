@@ -62,7 +62,7 @@ export default function Newsletter() {
       <main className="max-w-[1040px] mx-auto px-5 md:px-8 py-16 md:py-24">
         <div className="border-y-4 border-double border-[#141414] py-5 text-center">
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F25C05]">Joseph Dwyer</div>
-          <h1 className="font-display text-4xl md:text-7xl mt-2">The UX Gazette</h1>
+          <h1 className="font-display text-4xl md:text-7xl mt-2">The Newsletter</h1>
         </div>
 
         <p className="mt-8 text-lg md:text-xl text-[#141414]/80 max-w-2xl leading-relaxed">
