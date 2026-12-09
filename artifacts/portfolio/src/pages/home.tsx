@@ -136,8 +136,8 @@ function About() {
 function Card({ p, big }: { p: Project; big?: boolean }) {
   const inner = (
     <>
-      <div className={`overflow-hidden border-b border-[#141414]/15 bg-[#F2EFE9] ${big ? "aspect-[16/9]" : "aspect-[2/1]"}`}>
-        <img src={`${B}images/${p.img}`} alt={p.name} className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700" />
+      <div className={`overflow-hidden border-b border-[#141414]/15 bg-[#EAE5DC] p-3 md:p-4 flex items-center justify-center ${big ? "aspect-[16/9]" : "aspect-[2/1]"}`}>
+        <img src={`${B}images/${p.img}`} alt={p.name} className="w-full h-full object-contain rounded-[2px] shadow-xs group-hover:scale-[1.02] transition-transform duration-700" />
       </div>
       <div className="p-5 md:p-6 flex-1 flex flex-col">
         <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-[#141414]/55">
