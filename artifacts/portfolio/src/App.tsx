@@ -6,6 +6,8 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
 import PoolHallMap from '@/pages/pool-hall-map';
+import Newsletter from '@/pages/newsletter';
+import RadicalMisalignment from '@/pages/radical-misalignment';
 import {
   Route,
   Switch,
@@ -23,6 +25,8 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/projects/pool-hall-site-map" component={PoolHallMap} />
+        <Route path="/newsletter" component={Newsletter} />
+        <Route path="/newsletter/radical-misalignment" component={RadicalMisalignment} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

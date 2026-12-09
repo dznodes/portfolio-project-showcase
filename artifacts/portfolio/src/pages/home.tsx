@@ -48,7 +48,7 @@ function Nav() {
           ))}
         </div>
         <div className="flex gap-2">
-          <a href="https://josephdwyer.me/resume.pdf" target="_blank" rel="noreferrer" data-testid="link-cv" className="hidden sm:flex items-center gap-2 font-mono text-xs uppercase tracking-widest border border-[#141414] px-3 py-2 rounded-[3px] hover:bg-[#141414] hover:text-[#F2EFE9] transition-colors"><Download className="w-3.5 h-3.5" />Download CV</a>
+          <a href={`${B}resume.pdf`} target="_blank" rel="noreferrer" data-testid="link-cv" className="hidden sm:flex items-center gap-2 font-mono text-xs uppercase tracking-widest border border-[#141414] px-3 py-2 rounded-[3px] hover:bg-[#141414] hover:text-[#F2EFE9] transition-colors"><Download className="w-3.5 h-3.5" />Download CV</a>
           <a href="#contact" data-testid="button-hire" className="font-mono text-xs uppercase tracking-widest bg-[#F25C05] text-[#FBFAF8] px-4 py-2 rounded-[3px] hover:bg-[#141414] transition-colors">Hire Me</a>
         </div>
       </div>
@@ -189,15 +189,15 @@ function Writing() {
         <Reveal><Label>Writing</Label></Reveal>
         <Reveal delay={0.1}><div className="mt-6 border-y-4 border-double border-[#141414] py-4 text-center font-display text-4xl md:text-7xl">The UX Gazette</div></Reveal>
         <Reveal delay={0.2}>
-          <a href="https://josephdwyer.me/newsletter/radical-misalignment" target="_blank" rel="noreferrer" data-testid="link-issue-001" className="group grid md:grid-cols-12 gap-6 mt-12 py-8 border-b border-[#141414]/15">
+          <Link href="/newsletter/radical-misalignment" data-testid="link-issue-001" className="group grid md:grid-cols-12 gap-6 mt-12 py-8 border-b border-[#141414]/15">
             <div className="md:col-span-3 font-mono text-xs uppercase tracking-widest text-[#F25C05]">Issue 001</div>
             <div className="md:col-span-8">
               <h3 className="font-display text-3xl md:text-5xl group-hover:text-[#F25C05] transition-colors">Radical Misalignment</h3>
               <p className="mt-4 text-lg text-[#141414]/70 max-w-2xl leading-relaxed">Everyone in your coalition is quietly pointed somewhere else. The question isn't how to make them all agree — it's how to build something that moves anyway.</p>
             </div>
             <ArrowUpRight className="md:col-span-1 w-8 h-8 justify-self-end group-hover:text-[#F25C05] transition-colors" />
-          </a>
-          <a href="https://josephdwyer.me/newsletter" target="_blank" rel="noreferrer" data-testid="link-newsletter" className="inline-flex mt-8 items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-[#F25C05]">Browse all issues & subscribe <ArrowRight className="w-4 h-4" /></a>
+          </Link>
+          <Link href="/newsletter" data-testid="link-newsletter" className="inline-flex mt-8 items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-[#F25C05]">Browse all issues & subscribe <ArrowRight className="w-4 h-4" /></Link>
         </Reveal>
       </div>
     </section>
@@ -225,7 +225,7 @@ function Contact() {
   const socials = [
     ["LinkedIn", "https://www.linkedin.com/in/josephmdwyer/", Linkedin],
     ["GitHub", "https://github.com/dznodes", Github],
-    ["Resume PDF", "https://josephdwyer.me/resume.pdf", FileText],
+    ["Resume PDF", `${B}resume.pdf`, FileText],
   ] as const;
   return (
     <section id="contact" className="bg-[#141414] text-[#F2EFE9] py-24 md:py-32">
