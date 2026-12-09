@@ -11,7 +11,7 @@ const MAP = `${B}projects/pool-hall-site-map/index.html`;
 type Project = { n: string; name: string; kind: string; desc: string; href: string; img: string; internal?: boolean; featured?: boolean };
 const projects: Project[] = [
   { n: "01", name: "Ospri", kind: "Web App", desc: "Airport Rides Simplified", href: "https://ospriapp.com/", img: "ospri.png", featured: true },
-  { n: "02", name: "Site Selection Studio", kind: "Interactive Demo", desc: "Describe any site-selection objective in plain English to generate an interactive demographic, competitor, and corridor map. Includes a live St. Augustine pool hall example.", href: "/projects/pool-hall-site-map", img: "pool-hall-site-map.png", internal: true, featured: true },
+  { n: "02", name: "AI Site Selection Studio", kind: "Interactive Demo", desc: "Describe any site-selection objective in plain English to generate an interactive demographic, competitor, and corridor map. Includes a live St. Augustine pool hall example.", href: "/projects/pool-hall-site-map", img: "pool-hall-site-map.png", internal: true, featured: true },
   { n: "03", name: "PagePlayer", kind: "Web App", desc: "Listen To The Web", href: "https://page-player.replit.app/", img: "pageplayer.png" },
   { n: "04", name: "PolicyNuts", kind: "Web App", desc: "Crowdfunding Democracy", href: "https://policynuts.com/", img: "policynuts.png" },
   { n: "05", name: "WebRingo", kind: "Web App", desc: "A new webring model for rediscovering the open web.", href: "https://webringo.io/", img: "webringo.png" },
@@ -101,7 +101,7 @@ function About() {
       <div className="max-w-[1320px] mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14">
         <div className="lg:col-span-7">
           <Reveal><Label dark>About</Label></Reveal>
-          <Reveal delay={0.1}><h2 className="font-display text-5xl md:text-7xl mt-6 leading-[0.92]">I'm Joseph<br />Dwyer<span className="text-[#F25C05]">.</span></h2></Reveal>
+          <Reveal delay={0.1}><h2 className="font-display text-5xl md:text-7xl mt-6 leading-[0.92]">I'm Joe<br />Dwyer<span className="text-[#F25C05]">.</span></h2></Reveal>
           <Reveal delay={0.2}><p className="mt-8 text-lg text-white/70 max-w-xl leading-relaxed">A Product Developer with 20+ years leading technology-driven teams. I partner with founders and product organizations to turn complex ideas into V1 prototypes, sharp UX, and shipped web apps.</p></Reveal>
           <div className="mt-14 grid grid-cols-3 border-t border-white/15">
             {stats.map(([n, l], i) => (

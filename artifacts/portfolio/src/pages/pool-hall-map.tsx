@@ -101,7 +101,7 @@ export default function PoolHallMap() {
         </Link>
 
         <h1 className="text-sm truncate">
-          <span className="font-display text-[13px] tracking-wide uppercase">Site Selection Studio</span>
+          <span className="font-display text-[13px] tracking-wide uppercase">AI Site Selection Studio</span>
           <span className="hidden md:inline text-white/50"> · Plain-English Site Analysis</span>
         </h1>
 
@@ -253,7 +253,7 @@ export default function PoolHallMap() {
         )}
         <iframe
           src={SRC}
-          title="Site Selection Studio: Interactive Map Output"
+          title="AI Site Selection Studio: Interactive Map Output"
           className="w-full block border-0 bg-[#F2EFE9]"
           style={{ height: promptOpen ? "82vh" : "calc(100vh - 90px)", minHeight: "680px" }}
           data-testid="iframe-map"
