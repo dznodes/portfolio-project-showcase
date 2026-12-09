@@ -25,10 +25,10 @@ const EXAMPLES: ExamplePrompt[] = [
   },
   {
     id: "coffee-roaster",
-    label: "Coffee Roaster · Charleston, SC",
-    region: "Charleston, SC",
+    label: "Coffee Roaster · Austin, TX",
+    region: "Austin, TX",
     prompt:
-      "Identify high-growth neighborhoods within 25 minutes of downtown Charleston for a specialty coffee roaster and bakery. Weight morning commuter corridors, household income above $95k, and gaps at least 2 miles from independent third-wave cafes.",
+      "Identify high-growth neighborhoods within 25 minutes of downtown Austin for a specialty coffee roaster and bakery. Weight morning commuter corridors, household income above $95k, and gaps at least 2 miles from independent third-wave cafes.",
     signals: ["Commuter Corridors", "Household Income > $95k", "2-Mile Competitor Gaps", "Retail Rent Proxy"],
   },
   {

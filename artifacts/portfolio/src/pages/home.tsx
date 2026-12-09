@@ -65,7 +65,7 @@ function Hero() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="inline-block font-mono text-[10px] md:text-[11px] tracking-[0.18em] border border-[#141414]/30 bg-[#FBFAF8] rounded-[3px] px-3 py-1.5">
             PRODUCT DEVELOPMENT • UX STRATEGY • V1 PROTOTYPES • FULL-STACK WEB
           </motion.div>
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="font-mono text-sm tracking-widest mt-10">JOSEPH DWYER · CHARLESTON, SC</motion.p>
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="font-mono text-sm tracking-widest mt-10">JOSEPH DWYER</motion.p>
           <h1 className="font-display leading-[0.88] mt-4 text-[clamp(2.8rem,6.6vw,6.1rem)]">
             {["Product", "Developer"].map((w, i) => (
               <span key={w} className="block">
@@ -287,7 +287,7 @@ function Contact() {
         </Reveal>
       </div>
       <div className="max-w-[1320px] mx-auto px-5 md:px-8 mt-24 pt-6 border-t border-white/15 flex justify-between font-mono text-[11px] uppercase tracking-widest text-white/40">
-        <span>© 2026 Joseph Dwyer</span><span>Charleston, SC</span>
+        <span>© 2026 Joseph Dwyer</span><span>josephdwyer.me</span>
       </div>
     </section>
   );
