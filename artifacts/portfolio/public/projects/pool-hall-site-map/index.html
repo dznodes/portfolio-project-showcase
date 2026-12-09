@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Hall Site Map</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <h1 id="headline">The fastest-growing, highest-income ZIPs north of St. Augustine have no pool hall within 13 miles</h1>
+  <p>ZIP codes within 60 miles of St. Augustine, sized by population and colored by the layer you pick. Pins are every pool hall (8-ball) and bar with pool tables (red dot) ChalkySticks lists within 100 miles. Hover for a quick look, click for details.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<main class="wrap">
+  <div id="map" role="application" aria-label="Map of pool halls and ZIP codes"></div>
+
+  <aside class="side">
+    <section>
+      <h2>Color the circles by</h2>
+      <div class="seg" id="modes" role="group" aria-label="Map layer"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section>
+      <label class="chk"><input type="checkbox" id="showBars" checked> Show bars with a few pool tables</label>
+      <label class="chk"><input type="checkbox" id="showRings"> Draw a <select id="ringMi" aria-label="Ring radius in miles"><option>5</option><option selected>10</option><option>15</option></select>-mile ring around each pool hall</label>
+    </section>
+    <section>
+      <h2>Candidate corridors</h2>
+      <label class="chk"><input type="checkbox" id="showCorr" checked> Show the two corridors in orange</label>
+      <div id="corrCards"></div>
+      <p class="note" style="margin-top:4px">Catchment counts every ZIP whose center is within 10 miles of the corridor. Click a corridor or card for details.</p>
+    </section>
+    <section>
+      <h2>Set your weights</h2>
+      <div class="seg" id="presets" role="group" aria-label="Weight presets" style="margin:8px 0 10px"></div>
+      <div id="sliders"></div>
+      <label class="chk" style="margin-top:6px">Only rank ZIPs with at least <select id="minPop" aria-label="Minimum population"><option value="0">any</option><option value="5000">5,000</option><option value="10000" selected>10,000</option><option value="20000">20,000</option></select> people</label>
+      <label class="chk">Only rank ZIPs within about <select id="maxCm" aria-label="Maximum commute"><option value="0">any</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="45" selected>45</option></select> minutes of home (Butler Beach)</label>
+      <label class="chk"><input type="checkbox" id="showCm" checked> Show 15 and 30-minute commute rings</label>
+    </section>
+    <section>
+      <h2>Best gaps for these weights</h2>
+      <p class="note" id="scoreNote" style="margin:4px 0 8px"></p>
+      <ol class="list" id="rank"></ol>
+    </section>
+    <section class="note">
+      <h2 style="font-size:16px;color:var(--ink);margin-bottom:6px">Sources and caveats</h2>
+      Pool halls and bars: <a href="https://www.chalkysticks.com/places">ChalkySticks</a> listings, with table counts and years open from the hall's listing, YellowPages, MapQuest or local press where noted. Pins for the 13 halls within about 60 miles sit at their exact address (U.S. Census geocoder); the rest sit at the center of their ZIP code. ChalkySticks doesn't list years open, so many say "Not listed."<br><br>
+      Income after housing is a rough measure of money left to spend: median household income minus about 7.9% of the median home value a year (a 30-year mortgage at 6.5% on 80% of the price, plus about 1.8% for taxes and insurance). It overstates housing costs where many owners have paid off their homes. Low real-estate cost uses median home value as a stand-in for local rents; commercial rents by ZIP aren't published.<br><br>Population, income, home value and age: <a href="https://www.city-data.com/">city-data.com</a> ZIP profiles (2024 estimates; a few are 2023) and the 2010 Census. Growth is 2010 to 2024. ZIPs created after 2010, such as 32081 (Nocatee), have no growth figure. Miles are straight-line from the ZIP center. Commute minutes are rough: straight-line miles from Butler Beach times 1.3 for road detours, at an average 40 mph (at least 5 minutes), to the ZIP center.
+    </section>
+  </aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
