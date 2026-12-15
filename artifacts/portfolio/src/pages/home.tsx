@@ -30,7 +30,7 @@ const prototypes: Prototype[] = [
   { n: "P05", name: "SmoothTide AI", kind: "AI Workflow", desc: "AI-assisted workflow and planning prototype designed to turn complex operational decisions into clear next steps." },
 ];
 
-const log = ["Checkout is 9 steps. Why?", "Too many modals. Again.", "Dark patterns spotted on page 3.", "Where do users go after step 2?", "This form asks way too much."];
+const log = ["Checkout is 9 steps. Why?", "Too many modals. Again.", "Nobody reads this wall of text.", "Where do users go after step 2?", "This form asks way too much."];
 
 function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
