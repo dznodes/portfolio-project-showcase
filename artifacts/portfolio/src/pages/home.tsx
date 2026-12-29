@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, Download, Linkedin, Github, FileText, Check } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Download, Check, ArrowDown, CircleCheck } from "lucide-react";
 import { useSubmitContact } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
 import { HireDialog } from "@/components/hire-dialog";
@@ -41,28 +41,27 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
   );
 }
 
-const Label = ({ children, dark }: { children: ReactNode; dark?: boolean }) => (
-  <div className={`font-mono text-[11px] uppercase tracking-[0.2em] flex items-center gap-3 ${dark ? "text-white/50" : "text-[#141414]/55"}`}>
-    <span className="w-6 h-px bg-[#F25C05]" />{children}
-  </div>
-);
+const eyebrow = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#B94300]";
+const btn = "inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-3.5 rounded-[3px] transition-colors";
+const wrap = "max-w-[1140px] mx-auto px-5 md:px-8";
+const card = "bg-white rounded-lg shadow-[0_8px_30px_rgba(20,20,20,0.07)]";
 
 function Nav({ onHire }: { onHire: () => void }) {
   return (
-    <nav className="sticky top-0 z-50 bg-[#F2EFE9]/90 backdrop-blur border-b border-[#141414]/15">
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-3" data-testid="link-home">
-          <span className="font-display bg-[#141414] text-[#F2EFE9] w-9 h-9 grid place-items-center rounded-[3px] text-sm">JD</span>
-          <span className="font-mono text-sm">josephdwyer<span className="text-[#F25C05]">.me</span></span>
+    <nav className="sticky top-0 z-50 bg-[#F2EFE9]/95 backdrop-blur border-b border-[#141414]/10">
+      <div className={`${wrap} h-16 flex items-center justify-between gap-3`}>
+        <a href="#top" className="flex items-center gap-2 font-head font-extrabold" data-testid="link-home">
+          <span className="text-[#F25C05] text-xl">JD</span>
+          <span className="hidden sm:inline">josephdwyer.me</span>
         </a>
-        <div className="hidden md:flex gap-8 font-mono text-xs uppercase tracking-widest">
+        <div className="hidden md:flex gap-8 font-mono text-xs uppercase tracking-[0.14em] text-[#55524C]">
           {["About", "Projects", "Writing", "Contact"].map((l) => (
             <a key={l} href={`#${l.toLowerCase()}`} data-testid={`link-nav-${l.toLowerCase()}`} className="hover:text-[#F25C05] transition-colors">{l}</a>
           ))}
         </div>
-        <div className="flex gap-2">
-          <a href={`${B}resume.pdf`} target="_blank" rel="noreferrer" data-testid="link-cv" className="hidden sm:flex items-center gap-2 font-mono text-xs uppercase tracking-widest border border-[#141414] px-3 py-2 rounded-[3px] hover:bg-[#141414] hover:text-[#F2EFE9] transition-colors"><Download className="w-3.5 h-3.5" />Download CV</a>
-          <button type="button" onClick={onHire} data-testid="button-hire" className="font-mono text-xs uppercase tracking-widest bg-[#F25C05] text-[#FBFAF8] px-4 py-2 rounded-[3px] hover:bg-[#141414] transition-colors">Hire Me</button>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={onHire} data-testid="button-hire" className="font-mono text-xs font-semibold uppercase tracking-[0.14em] px-3 py-2 hover:text-[#F25C05]">Hire Me</button>
+          <a href={`${B}resume.pdf`} target="_blank" rel="noreferrer" data-testid="link-cv" className={`${btn} bg-[#141414] text-white !px-4 !py-2.5 hover:bg-[#F25C05]`}>Download CV</a>
         </div>
       </div>
     </nav>
@@ -71,73 +70,81 @@ function Nav({ onHire }: { onHire: () => void }) {
 
 function Hero({ onHire }: { onHire: () => void }) {
   return (
-    <header id="top" className="relative overflow-hidden border-b border-[#141414]/15">
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8 pt-12 md:pt-16 grid md:grid-cols-12 gap-6 items-end">
-        <div className="md:col-span-8 pb-14 md:pb-20">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="inline-block font-mono text-[10px] md:text-[11px] tracking-[0.18em] border border-[#141414]/30 bg-[#FBFAF8] rounded-[3px] px-3 py-1.5">
-            PRODUCT DEVELOPMENT • UX STRATEGY • V1 PROTOTYPES • FULL-STACK WEB
-          </motion.div>
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="font-mono text-sm tracking-widest mt-10">JOSEPH DWYER</motion.p>
-          <h1 className="font-display leading-[0.88] mt-4 text-[clamp(2.8rem,6.6vw,6.1rem)]">
-            {["Product", "Developer"].map((w, i) => (
-              <span key={w} className="block">
-                <motion.span className="block" initial={{ opacity: 0.9, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08, duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>
-                  {w}{i === 1 && <span className="text-[#F25C05]">.</span>}
-                </motion.span>
-              </span>
+    <header id="top" className="relative">
+      <div className={`${wrap} pt-10 md:pt-12 grid md:grid-cols-12 gap-6 items-end`}>
+        <div className="md:col-span-8 pb-16 md:pb-20">
+          <div className="inline-flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] md:text-[11px] tracking-[0.18em] text-[#55524C] border border-[#141414]/15 bg-[#FBFAF8] rounded-2xl md:rounded-full px-4 py-2">
+            {["PRODUCT DEVELOPMENT", "UX STRATEGY", "V1 PROTOTYPES", "FULL-STACK WEB"].map((t, i) => (
+              <span key={t}>{i > 0 && <span className="text-[#F25C05] mr-3">•</span>}{t}</span>
             ))}
+          </div>
+          <p className="font-mono text-xs tracking-[0.2em] text-[#55524C] mt-12">JOSEPH DWYER</p>
+          <h1 className="font-display leading-[0.9] mt-4 text-[clamp(2.8rem,7vw,6rem)]">
+            Product<br />Developer<span className="text-[#F25C05]">.</span>
           </h1>
-          <motion.div initial={{ opacity: 0.95, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4 }}>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-[#141414]/80">
-              Not about adding more. About removing friction, turning complex ideas into digital products people actually enjoy using.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" data-testid="button-view-projects" className="group flex items-center gap-2 bg-[#141414] text-[#F2EFE9] font-mono text-xs uppercase tracking-widest px-6 py-4 rounded-[3px] hover:bg-[#F25C05] transition-colors">View Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></a>
-              <button type="button" onClick={onHire} data-testid="button-work-together" className="font-mono text-xs uppercase tracking-widest px-6 py-4 rounded-[3px] border border-[#141414] hover:bg-[#FBFAF8] transition-colors">Work Together</button>
-            </div>
-          </motion.div>
+          <p className="mt-8 max-w-lg text-lg md:text-xl leading-relaxed text-[#55524C]">
+            Not about adding more. <strong className="text-[#141414]">About removing friction</strong>, turning complex ideas into digital products people actually enjoy using.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" data-testid="button-view-projects" className={`${btn} bg-[#141414] text-white hover:bg-[#F25C05]`}>View Projects <ArrowRight className="w-4 h-4" /></a>
+            <button type="button" onClick={onHire} data-testid="button-work-together" className={`${btn} bg-[#FBFAF8] border border-[#141414]/25 hover:border-[#141414]`}>Work Together</button>
+          </div>
         </div>
-        <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.9 }} className="md:col-span-4 relative self-end">
-          <div className="absolute inset-x-6 bottom-0 top-16 bg-[#F25C05] rounded-t-[3px]" />
-          <img src={`${B}images/joseph-cutout.webp`} alt="Joseph Dwyer" className="relative w-full max-w-sm mx-auto object-contain" data-testid="img-portrait" />
-        </motion.div>
+        <div className="md:col-span-4 self-end">
+          <img src={`${B}images/joseph-cutout.webp`} alt="Joseph Dwyer" className="block w-full max-w-sm mx-auto object-contain grayscale" data-testid="img-portrait" />
+        </div>
       </div>
+      <a href="#about" aria-label="Scroll down to About" data-testid="link-scroll-down" className="absolute left-1/2 bottom-0 z-10 -translate-x-1/2 translate-y-1/2 w-[92px] h-[92px] rounded-full bg-[#141414] border-4 border-[#F2EFE9] grid place-items-center">
+        <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 w-full h-full animate-[spin_14s_linear_infinite] motion-reduce:animate-none">
+          <path id="ring" d="M50 14a36 36 0 1 1-.1 0" fill="none" />
+          <text className="font-mono fill-white/70" fontSize="9" letterSpacing="2"><textPath href="#ring" textLength="222">SCROLL DOWN • SCROLL DOWN •</textPath></text>
+        </svg>
+        <span className="w-10 h-10 rounded-full bg-[#F25C05] text-white grid place-items-center"><ArrowDown className="w-4 h-4" /></span>
+      </a>
     </header>
   );
 }
 
-function About() {
+function About({ onHire }: { onHire: () => void }) {
   const stats = [["20+", "Years in Tech Leadership"], ["20+", "V1 Client Prototypes Built"], ["9", "Live Web Products Shipped"]];
   return (
-    <section id="about" className="bg-[#141414] text-[#F2EFE9] py-24 md:py-32">
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14">
-        <div className="lg:col-span-7">
-          <Reveal><Label dark>About</Label></Reveal>
-          <Reveal delay={0.1}><h2 className="font-display text-5xl md:text-7xl mt-6 leading-[0.92]">I'm Joe<br />Dwyer<span className="text-[#F25C05]">.</span></h2></Reveal>
-          <Reveal delay={0.2}><p className="mt-8 text-lg text-white/70 max-w-xl leading-relaxed">A Product Developer with 20+ years leading technology-driven teams. I partner with founders and product organizations to turn complex ideas into V1 prototypes, sharp UX, and shipped web apps.</p></Reveal>
-          <div className="mt-14 grid grid-cols-3 border-t border-white/15">
+    <section id="about" className="relative overflow-hidden bg-[#141414] text-[#F2EFE9] py-24 md:py-28">
+      <div aria-hidden="true" className="absolute right-0 top-0 w-64 h-72 hidden md:block opacity-[0.06]" style={{ backgroundImage: "conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0)", backgroundSize: "64px 64px" }} />
+      <div className={`${wrap} relative grid lg:grid-cols-12 gap-14 items-start`}>
+        <Reveal className="lg:col-span-7">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">Hello</p>
+          <h2 className="font-head font-black uppercase text-4xl md:text-5xl mt-3">I'm Joe Dwyer<span className="text-[#F25C05]">.</span></h2>
+          <p className="mt-8 text-lg text-white/70 max-w-xl leading-relaxed">A Product Developer with 20+ years leading technology-driven teams. I partner with founders and product organizations to turn complex ideas into V1 prototypes, sharp UX, and shipped web apps.</p>
+          <ul className="mt-8 max-w-md">
             {stats.map(([n, l], i) => (
-              <Reveal key={l} delay={0.1 * i} className={`pt-6 pr-4 ${i ? "pl-4 border-l border-white/15" : ""}`}>
-                <div className="font-display text-4xl md:text-6xl" data-testid={`text-stat-${i}`}>{n}</div>
-                <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest text-white/50 mt-3">{l}</div>
-              </Reveal>
+              <li key={l} className="flex items-center gap-4 py-4 border-b border-white/10">
+                <CircleCheck className="w-5 h-5 text-[#F25C05] shrink-0" />
+                <span className="font-head font-extrabold text-2xl w-14" data-testid={`text-stat-${i}`}>{n}</span>
+                <span className="text-sm text-white/70">{l}</span>
+              </li>
             ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <button type="button" onClick={onHire} data-testid="button-about-work" className={`${btn} bg-[#F25C05] text-white hover:bg-white hover:text-[#141414]`}>Work Together <ArrowRight className="w-4 h-4" /></button>
+            <a href="#projects" data-testid="link-about-projects" className={`${btn} border border-white/20 hover:border-white`}>See Featured Work</a>
           </div>
-        </div>
-        <Reveal delay={0.2} className="lg:col-span-5">
-          <div className="bg-[#FBFAF8] text-[#141414] rounded-[3px] p-7 md:p-9 relative" style={{ backgroundImage: "repeating-linear-gradient(transparent 0 35px, rgba(20,20,20,.08) 35px 36px)" }}>
-            <div className="absolute left-12 top-0 bottom-0 w-px bg-[#F25C05]/50" />
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#141414]/55">What I Look For</div>
-            <div className="font-display text-2xl mt-1">UX Margin Log</div>
-            <ol className="mt-6">
+        </Reveal>
+        <Reveal delay={0.1} className="lg:col-span-5">
+          <div className="bg-[#1D1D1D] border border-white/10 rounded-lg p-7 md:p-8">
+            <div className="flex justify-between gap-3 pb-5 border-b border-white/10 font-mono text-[11px] uppercase tracking-[0.18em]">
+              <span className="text-[#F25C05] font-semibold">What I Look For</span><span className="text-white/45">UX Margin Log</span>
+            </div>
+            <ol className="mt-2">
               {log.map((t, i) => (
-                <li key={t} className="flex gap-6 py-[7px] items-baseline">
-                  <span className="font-mono text-xs text-[#F25C05] w-6">{String(i + 1).padStart(2, "0")}</span>
+                <li key={t} className="flex gap-4 py-3.5 items-baseline border-b border-white/15">
+                  <span className="font-mono text-xs text-[#F25C05]">{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-[15px]">{t}</span>
                 </li>
               ))}
             </ol>
-            <div className="mt-6 pl-12 font-display text-lg">Good UX changes everything<span className="text-[#F25C05]">.</span></div>
+            <div className="mt-6 flex justify-between items-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
+              Good UX changes everything.<span className="w-2 h-2 rounded-full bg-[#F25C05]" />
+            </div>
           </div>
         </Reveal>
       </div>
@@ -145,94 +152,77 @@ function About() {
   );
 }
 
-function Card({ p, big }: { p: Project; big?: boolean }) {
+const Pill = ({ children }: { children: ReactNode }) => (
+  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B94300] bg-[#F25C05]/10 rounded-full px-3 py-1">{children}</span>
+);
+
+function Card({ p, wide }: { p: Project; wide?: boolean }) {
   const inner = (
     <>
-      <div className={`overflow-hidden border-b border-[#141414]/15 bg-[#EAE5DC] p-3 md:p-4 flex items-center justify-center ${big ? "aspect-[16/9]" : "aspect-[2/1]"}`}>
-        <img src={`${B}images/${p.img}`} alt={p.name} className="w-full h-full object-contain rounded-[2px] shadow-xs group-hover:scale-[1.02] transition-transform duration-700" />
+      <div className={`bg-[#FBFAF8] border-[#141414]/10 p-4 flex items-center justify-center ${wide ? "aspect-[16/10] md:aspect-auto md:min-h-[340px] md:w-[60%] border-b md:border-b-0 md:border-r" : "border-b"} relative ${wide ? "" : "aspect-[16/10] shrink-0"}`}>
+        <img src={`${B}images/${p.img}`} alt={p.name} className="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] object-contain" />
       </div>
-      <div className="p-5 md:p-6 flex-1 flex flex-col">
-        <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-[#141414]/55">
-          <span>{p.n}{p.featured && <span className="text-[#F25C05]"> / Featured</span>}</span><span>{p.kind}</span>
+      <div className={`p-6 flex-1 flex flex-col ${wide ? "md:p-9 md:justify-center" : ""}`}>
+        <div className="flex justify-between items-center gap-3">
+          <Pill>{p.kind}</Pill>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#55524C]">{p.n}{p.featured && " / Featured"}</span>
         </div>
-        <h3 className={`font-display mt-3 ${big ? "text-3xl md:text-4xl" : "text-2xl"}`}>{p.name}</h3>
-        <p className="mt-2 text-[#141414]/70 leading-relaxed flex-1">{p.desc}</p>
-        <div className="mt-5 flex items-center justify-between gap-3 flex-wrap">
-          <span className="font-mono text-xs uppercase tracking-widest flex items-center gap-1.5 group-hover:text-[#F25C05] transition-colors">
-            {p.internal ? "Try interactive demo" : "Visit project"} <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        <h3 className={`font-head font-extrabold mt-4 ${wide ? "text-3xl" : "text-xl"}`}>{p.name}</h3>
+        <p className={`mt-2 text-[#55524C] leading-relaxed ${wide ? "" : "flex-1"}`}>{p.desc}</p>
+        <div className="mt-6">
+          <span className={`font-mono text-xs font-semibold uppercase tracking-[0.14em] inline-flex items-center gap-1.5 group-hover:text-[#F25C05] ${wide ? "bg-[#141414] text-white group-hover:text-white group-hover:bg-[#F25C05] px-5 py-3 rounded-[3px]" : ""}`}>
+            {p.internal ? "Try interactive demo" : "Visit project"} <ArrowUpRight className="w-4 h-4" />
           </span>
         </div>
       </div>
     </>
   );
-  const cls = "group flex flex-col h-full bg-[#FBFAF8] border border-[#141414]/15 rounded-[3px] overflow-hidden hover:border-[#141414] hover:-translate-y-1 transition-all duration-300";
+  const cls = `group flex flex-col h-full overflow-hidden hover:-translate-y-1 transition-transform duration-300 ${card} ${wide ? "md:flex-row" : ""}`;
   return p.internal ? (
     <div className="relative h-full">
       <Link href={p.href} className={cls} data-testid={`card-project-${p.n}`}>{inner}</Link>
-      <a href={MAP} target="_blank" rel="noreferrer" data-testid="link-map-fullscreen" className="absolute right-5 bottom-5 md:right-6 md:bottom-6 font-mono text-[11px] uppercase tracking-widest text-[#141414]/55 hover:text-[#F25C05] underline underline-offset-4">Open fullscreen</a>
+      <a href={MAP} target="_blank" rel="noreferrer" data-testid="link-map-fullscreen" className="absolute right-5 bottom-5 font-mono text-[11px] uppercase tracking-widest text-[#55524C] hover:text-[#F25C05] underline underline-offset-4">Open fullscreen</a>
     </div>
   ) : (
     <a href={p.href} target="_blank" rel="noreferrer" className={cls} data-testid={`card-project-${p.n}`}>{inner}</a>
   );
 }
 
+const SectionHead = ({ eye, title, text }: { eye: string; title: string; text: string }) => (
+  <Reveal className="text-center mb-12">
+    <p className={eyebrow}>{eye}</p>
+    <h2 className="font-head font-black uppercase text-3xl md:text-4xl mt-3">{title}</h2>
+    <p className="mt-4 text-[#55524C]">{text}</p>
+  </Reveal>
+);
+
 function Projects() {
   return (
-    <section id="projects" className="py-24 md:py-32">
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <Reveal><Label>Selected Work</Label><h2 className="font-display text-5xl md:text-7xl mt-5 leading-[0.92]">Featured<br />Projects<span className="text-[#F25C05]">.</span></h2></Reveal>
-          <Reveal delay={0.1}><p className="font-mono text-xs uppercase tracking-widest text-[#141414]/55 max-w-xs">09 products. Prototyped, shipped, and live on the open web.</p></Reveal>
+    <section id="projects" className="py-24 md:py-28">
+      <div className={wrap}>
+        <SectionHead eye="Selected Work" title="Featured Projects" text="09 products. Prototyped, shipped, and live on the open web." />
+        <div className="space-y-6">
+          {projects.slice(0, 2).map((p) => <Reveal key={p.n}><Card p={p} wide /></Reveal>)}
         </div>
-        <div className="grid md:grid-cols-2 gap-5 mb-5">
-          {projects.slice(0, 2).map((p, i) => <Reveal key={p.n} delay={i * 0.1}><Card p={p} big /></Reveal>)}
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-5">
-          {projects.slice(2).map((p, i) => <Reveal key={p.n} delay={i * 0.06} className="lg:col-span-2"><Card p={p} /></Reveal>)}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-6 mt-6">
+          {projects.slice(2).map((p, i) => <Reveal key={p.n} delay={(i % 3) * 0.06} className={i === 6 ? "lg:col-span-6" : "lg:col-span-2"}><Card p={p} wide={i === 6} /></Reveal>)}
         </div>
 
-        <div className="mt-20 pt-14 border-t border-[#141414]/15">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <Reveal>
-              <Label>Lab & Experiments</Label>
-              <h3 className="font-display text-3xl md:text-5xl mt-4 leading-[0.95]">
-                V1 Prototypes<span className="text-[#F25C05]">.</span>
-              </h3>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#141414]/55 max-w-xs">
-                05 working prototypes built on Replit. Live demos available on request.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {prototypes.map((proto, i) => (
-              <Reveal key={proto.n} delay={i * 0.05}>
-                <div
-                  data-testid={`card-prototype-${proto.n}`}
-                  className="h-full flex flex-col bg-[#FBFAF8] border border-[#141414]/15 rounded-[3px] p-5 md:p-6 hover:border-[#141414] transition-colors"
-                >
-                  <div className="flex justify-between items-center font-mono text-[11px] uppercase tracking-[0.18em] text-[#141414]/55">
-                    <span>{proto.n}</span>
-                    <span>{proto.kind}</span>
+        <div className="mt-24">
+          <SectionHead eye="Lab & Experiments" title="V1 Prototypes" text="05 working prototypes built on Replit. Live demos available on request." />
+          <div className="flex flex-wrap justify-center gap-6">
+            {prototypes.map((proto) => (
+              <Reveal key={proto.n} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+                <div data-testid={`card-prototype-${proto.n}`} className={`h-full flex flex-col p-6 ${card}`}>
+                  <div className="flex justify-between items-center gap-3">
+                    <Pill>{proto.kind}</Pill>
+                    <span className="font-mono text-[11px] tracking-[0.16em] text-[#55524C]">{proto.n}</span>
                   </div>
-                  <h4 className="font-display text-2xl mt-3 leading-tight">{proto.name}</h4>
-                  <p className="mt-2.5 text-sm md:text-[15px] text-[#141414]/70 leading-relaxed flex-1">
-                    {proto.desc}
-                  </p>
-                  <div className="mt-5 pt-4 border-t border-[#141414]/10 flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#141414]/55 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#F25C05]" />
-                      V1 Prototype
-                    </span>
-                    <a
-                      href="#contact"
-                      data-testid={`link-demo-${proto.n}`}
-                      className="font-mono text-[11px] uppercase tracking-widest hover:text-[#F25C05] transition-colors flex items-center gap-1"
-                    >
-                      Request demo <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
+                  <h3 className="font-head font-extrabold text-xl mt-4 leading-tight">{proto.name}</h3>
+                  <p className="mt-2 text-[15px] text-[#55524C] leading-relaxed flex-1">{proto.desc}</p>
+                  <div className="mt-5 pt-4 border-t border-[#141414]/10 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-widest">
+                    <span className="text-[#55524C]">V1 Prototype</span>
+                    <a href="#contact" data-testid={`link-demo-${proto.n}`} className="font-semibold hover:text-[#F25C05] flex items-center gap-1">Request demo <ArrowRight className="w-3.5 h-3.5" /></a>
                   </div>
                 </div>
               </Reveal>
@@ -246,27 +236,30 @@ function Projects() {
 
 function Writing() {
   return (
-    <section id="writing" className="border-y border-[#141414]/15 bg-[#FBFAF8] py-24 md:py-32">
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8">
-        <Reveal><Label>Writing</Label></Reveal>
-        <Reveal delay={0.1}><div className="mt-6 border-y-4 border-double border-[#141414] py-4 text-center font-display text-4xl md:text-7xl">The Newsletter</div></Reveal>
-        <Reveal delay={0.2}>
-          <Link href="/newsletter/radical-misalignment" data-testid="link-issue-001" className="group grid md:grid-cols-12 gap-6 mt-12 py-8 border-b border-[#141414]/15">
-            <div className="md:col-span-3 font-mono text-xs uppercase tracking-widest text-[#F25C05]">Issue 001</div>
-            <div className="md:col-span-8">
-              <h3 className="font-display text-3xl md:text-5xl group-hover:text-[#F25C05] transition-colors">Radical Misalignment</h3>
-              <p className="mt-4 text-lg text-[#141414]/70 max-w-2xl leading-relaxed">Everyone in your coalition is quietly pointed somewhere else. The question isn't how to make them all agree. It's how to build something that moves anyway.</p>
+    <section id="writing" className="bg-[#141414] text-[#F2EFE9] py-24">
+      <div className={`${wrap} grid lg:grid-cols-12 gap-10 items-center`}>
+        <Reveal className="lg:col-span-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F25C05]">Writing · The Newsletter</p>
+          <h2 className="font-head font-black uppercase text-3xl md:text-4xl mt-4 leading-tight">Essays on product & alignment</h2>
+          <p className="mt-4 text-white/70 leading-relaxed">Occasional essays on why teams stall, why forms fail, and how to build software people enjoy using.</p>
+          <Link href="/newsletter" data-testid="link-newsletter" className="inline-flex mt-6 items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-[#F25C05]">Browse all issues & subscribe <ArrowRight className="w-4 h-4" /></Link>
+        </Reveal>
+        <Reveal delay={0.1} className="lg:col-span-7">
+          <Link href="/newsletter/radical-misalignment" data-testid="link-issue-001" className="group block bg-[#1D1D1D] border border-white/10 hover:border-[#F25C05] rounded-lg p-7 md:p-8 transition-colors">
+            <div className="flex justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <span className="text-[#F25C05]">Issue 001 · Featured essay</span><span className="text-white/45">By Joseph Dwyer</span>
             </div>
-            <ArrowUpRight className="md:col-span-1 w-8 h-8 justify-self-end group-hover:text-[#F25C05] transition-colors" />
+            <h3 className="font-head font-extrabold text-2xl md:text-3xl mt-4">Radical Misalignment</h3>
+            <p className="mt-3 text-white/70 leading-relaxed">Everyone in your coalition is quietly pointed somewhere else. The question isn't how to make them all agree. It's how to build something that moves anyway.</p>
+            <span className="inline-flex mt-6 items-center gap-2 font-mono text-xs uppercase tracking-widest group-hover:text-[#F25C05]">Read essay <ArrowRight className="w-4 h-4" /></span>
           </Link>
-          <Link href="/newsletter" data-testid="link-newsletter" className="inline-flex mt-8 items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-[#F25C05]">Browse all issues & subscribe <ArrowRight className="w-4 h-4" /></Link>
         </Reveal>
       </div>
     </section>
   );
 }
 
-function Contact() {
+function Contact({ onHire }: { onHire: () => void }) {
   const { toast } = useToast();
   const submitContact = useSubmitContact();
   const [f, setF] = useState({ name: "", email: "", message: "" });
@@ -296,61 +289,77 @@ function Contact() {
       },
     );
   };
-  const field = "w-full bg-transparent border-b border-white/25 py-3 text-lg outline-none focus:border-[#F25C05] transition-colors placeholder:text-white/30";
+  const field = "w-full bg-[#F2EFE9]/60 border border-[#141414]/15 rounded-[3px] px-3 py-3 text-sm outline-none focus:border-[#F25C05]";
+  const label = "font-mono text-[11px] uppercase tracking-[0.2em] text-[#55524C]";
   const socials = [
-    ["LinkedIn", "https://www.linkedin.com/in/josephmdwyer/", Linkedin],
-    ["GitHub", "https://github.com/dznodes", Github],
-    ["Resume PDF", `${B}resume.pdf`, FileText],
-  ] as const;
+    ["LinkedIn", "https://www.linkedin.com/in/josephmdwyer/"],
+    ["GitHub", "https://github.com/dznodes"],
+    ["Resume PDF", `${B}resume.pdf`],
+  ];
   return (
-    <section id="contact" className="bg-[#141414] text-[#F2EFE9] py-24 md:py-32">
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-14">
-        <div className="lg:col-span-6">
-          <Reveal><Label dark>Contact</Label></Reveal>
-          <Reveal delay={0.1}><h2 className="font-display text-5xl md:text-7xl mt-6 leading-[0.92]">Let's build something clear<span className="text-[#F25C05]">.</span></h2></Reveal>
-          <Reveal delay={0.2}>
-            <div className="mt-12 border-t border-white/15">
-              {socials.map(([l, h, I]) => (
-                <a key={l} href={h} target="_blank" rel="noreferrer" data-testid={`link-social-${l.split(" ")[0].toLowerCase()}`} className="group flex items-center justify-between py-5 border-b border-white/15 hover:text-[#F25C05] transition-colors">
-                  <span className="flex items-center gap-4 font-mono text-sm uppercase tracking-widest"><I className="w-4 h-4" />{l}</span>
-                  <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                </a>
+    <section id="contact" className="py-24 md:py-28">
+      <div className={`${wrap} grid lg:grid-cols-12 gap-12 items-start`}>
+        <Reveal className="lg:col-span-5">
+          <p className={eyebrow}>Contact</p>
+          <h2 className="font-head font-black uppercase text-4xl md:text-5xl mt-4 leading-[1.02]">Let's build something clear<span className="text-[#F25C05]">.</span></h2>
+          <p className="mt-6 text-[#55524C] leading-relaxed">Have a product that needs sharper UX, a V1 prototype to get off the ground, or a messy workflow to untangle? Send a note or request a 30-minute intro call.</p>
+          <button type="button" onClick={onHire} data-testid="button-view-rates" className={`${eyebrow} mt-6 inline-flex items-center gap-2 text-left font-semibold hover:text-[#141414]`}>View services, rates & availability <ArrowRight className="w-4 h-4 shrink-0" /></button>
+          <div className="mt-8 pt-6 border-t border-[#141414]/15">
+            <p className={label}>Connect</p>
+            <div className="mt-4 flex flex-wrap gap-6">
+              {socials.map(([l, h]) => (
+                <a key={l} href={h} target="_blank" rel="noreferrer" data-testid={`link-social-${l.split(" ")[0].toLowerCase()}`} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-[#F25C05]">{l}<ArrowUpRight className="w-4 h-4" /></a>
               ))}
             </div>
-          </Reveal>
-        </div>
-        <Reveal delay={0.2} className="lg:col-span-6">
-          {sent ? (
-            <div className="border border-white/15 rounded-[3px] p-10 h-full flex flex-col justify-center" data-testid="status-sent">
-              <div className="w-12 h-12 bg-[#F25C05] grid place-items-center rounded-[3px]"><Check /></div>
-              <h3 className="font-display text-3xl mt-6">Message sent.</h3>
-              <p className="text-white/60 mt-3">Expect a reply within two business days.</p>
-              <button onClick={() => setSent(false)} data-testid="button-send-another" className="mt-8 self-start font-mono text-xs uppercase tracking-widest underline underline-offset-4 hover:text-[#F25C05]">Send another</button>
-            </div>
-          ) : (
-            <form onSubmit={submit} noValidate className="space-y-8">
-              {(["name", "email"] as const).map((k) => (
-                <div key={k}>
-                  <label className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">{k}</label>
-                  <input type={k === "email" ? "email" : "text"} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} className={field} placeholder={k === "name" ? "Your name" : "you@company.com"} data-testid={`input-${k}`} />
-                  {err[k] && <p className="font-mono text-xs text-[#F25C05] mt-2">{err[k]}</p>}
-                </div>
-              ))}
-              <div>
-                <label className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">Message</label>
-                <textarea rows={4} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className={`${field} resize-none`} placeholder="What are we building?" data-testid="input-message" />
-                {err.message && <p className="font-mono text-xs text-[#F25C05] mt-2">{err.message}</p>}
+          </div>
+        </Reveal>
+        <Reveal delay={0.1} className="lg:col-span-7">
+          <div className={`${card} p-6 md:p-8`}>
+            {sent ? (
+              <div className="py-12 text-center" data-testid="status-sent">
+                <Check className="mx-auto text-[#F25C05]" />
+                <h3 className="font-head font-extrabold text-2xl mt-4">Message sent.</h3>
+                <p className="text-[#55524C] mt-2">Expect a reply within two business days.</p>
+                <button onClick={() => setSent(false)} data-testid="button-send-another" className="mt-6 font-mono text-xs uppercase tracking-widest underline underline-offset-4 hover:text-[#F25C05]">Send another</button>
               </div>
-              {err.form && <p className="font-mono text-xs text-[#F25C05]">{err.form}</p>}
-              <button type="submit" disabled={submitContact.isPending} data-testid="button-submit" className="group flex items-center gap-2 bg-[#F25C05] text-[#FBFAF8] font-mono text-xs uppercase tracking-widest px-7 py-4 rounded-[3px] hover:bg-[#FBFAF8] hover:text-[#141414] disabled:opacity-60 transition-colors">{submitContact.isPending ? "Sending..." : "Send Message"} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></button>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={submit} noValidate className="space-y-5">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {(["name", "email"] as const).map((k) => (
+                    <label key={k} className="block">
+                      <span className={label}>{k}</span>
+                      <input type={k === "email" ? "email" : "text"} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} className={`${field} mt-2`} placeholder={k === "name" ? "Your name" : "you@company.com"} data-testid={`input-${k}`} />
+                      {err[k] && <span className="block font-mono text-xs text-[#B94300] mt-2">{err[k]}</span>}
+                    </label>
+                  ))}
+                </div>
+                <label className="block">
+                  <span className={label}>Message</span>
+                  <textarea rows={4} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className={`${field} mt-2 resize-none`} placeholder="What are we building?" data-testid="input-message" />
+                  {err.message && <span className="block font-mono text-xs text-[#B94300] mt-2">{err.message}</span>}
+                </label>
+                {err.form && <p className="font-mono text-xs text-[#B94300]">{err.form}</p>}
+                <button type="submit" disabled={submitContact.isPending} data-testid="button-submit" className={`${btn} bg-[#141414] text-white hover:bg-[#F25C05] disabled:opacity-60`}>{submitContact.isPending ? "Sending..." : "Send Message"} <ArrowRight className="w-4 h-4" /></button>
+              </form>
+            )}
+          </div>
         </Reveal>
       </div>
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8 mt-24 pt-6 border-t border-white/15 flex justify-between font-mono text-[11px] uppercase tracking-widest text-white/40">
-        <span>© 2026 Joseph Dwyer</span><span>josephdwyer.me</span>
-      </div>
     </section>
+  );
+}
+
+function Footer() {
+  const links = [["About", "#about"], ["Projects", "#projects"], ["Writing", "#writing"], ["LinkedIn", "https://www.linkedin.com/in/josephmdwyer/"], ["GitHub", "https://github.com/dznodes"]];
+  return (
+    <footer className="bg-[#141414] text-white/55 font-mono text-[11px] uppercase tracking-widest py-8">
+      <div className={`${wrap} flex flex-col md:flex-row justify-between gap-4`}>
+        <span>© 2026 Joseph Dwyer · josephdwyer.me</span>
+        <div className="flex flex-wrap gap-6">
+          {links.map(([l, h]) => <a key={l} href={h} {...(h.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="hover:text-white">{l}</a>)}
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -359,7 +368,7 @@ export default function Home() {
   const openHire = () => setHireOpen(true);
   return (
     <div className="min-h-[100dvh] bg-[#F2EFE9] text-[#141414]">
-      <Nav onHire={openHire} /><Hero onHire={openHire} /><About /><Projects /><Writing /><Contact />
+      <Nav onHire={openHire} /><Hero onHire={openHire} /><About onHire={openHire} /><Projects /><Writing /><Contact onHire={openHire} /><Footer />
       <HireDialog open={hireOpen} onOpenChange={setHireOpen} />
     </div>
   );
