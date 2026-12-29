@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 
 const INTRO = "Intro Consultation";
 const services = [
-  ["UX Audit", "End-to-end review of your product with a prioritized fix list.", "$500"],
+  ["UX Audit", "End-to-end review of your product with a prioritized fix list.", "$500+"],
   ["UI/UX Design", "Wireframes, interactive prototypes, and polished Figma systems.", "$1,500+"],
   ["Web Development", "Full-stack web applications built clean and production-ready.", "$2,500+"],
   ["Product Strategy", "Roadmaps, user research, and pragmatic go-to-market consulting.", "$750+"],
