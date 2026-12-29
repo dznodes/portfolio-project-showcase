@@ -23,15 +23,8 @@ button{font:inherit;color:inherit}
 .cty.ga{fill:light-dark(#e6e2d6,#222a25)}
 .rd-i{stroke:light-dark(#c9a24a,#9b7d3b);stroke-width:2.2;fill:none}
 .rd-s{stroke:light-dark(#d9cfb8,#4a524c);stroke-width:1.1;fill:none}
-.corr{stroke:#d9480f;stroke-width:7;stroke-linecap:round;opacity:.9}
-.corr-halo{stroke:#fff;stroke-width:12;stroke-linecap:round;opacity:.9}
-.corrlab{background:#d9480f!important;color:#fff!important;border:0!important;font-weight:700;font-size:12px;padding:2px 7px!important;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.corrlab:before{display:none}
 .ccard{border-left:5px solid #d9480f;padding:6px 0 6px 10px;margin:8px 0}
 .ccard b{display:block}
-.cmring{stroke:#1864ab;stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;fill:#1864ab;fill-opacity:.04}
-.cmlab{color:#1864ab!important;font-weight:700}
-.home{width:26px;height:26px;border-radius:50%;background:#1864ab;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
 .ring{stroke:var(--chalk);stroke-dasharray:6 6;fill:none;stroke-width:1.5}
 .town{background:none;border:0;box-shadow:none;color:light-dark(#3d4640,#c9d1cb);font:600 12px "Source Sans 3",sans-serif;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
 .town::before{display:none}

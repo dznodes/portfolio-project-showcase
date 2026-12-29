@@ -12,7 +12,7 @@ const MAP = `${B}projects/pool-hall-site-map/index.html`;
 type Project = { n: string; name: string; kind: string; desc: string; href: string; img: string; internal?: boolean; featured?: boolean };
 const projects: Project[] = [
   { n: "01", name: "Ospri", kind: "Web App", desc: "Airport Rides Simplified", href: "https://ospriapp.com/", img: "ospri.png", featured: true },
-  { n: "02", name: "AI Site Selection Studio", kind: "Interactive Demo", desc: "Describe any site-selection objective in plain English to generate an interactive demographic, competitor, and corridor map. Includes a live St. Augustine pool hall example.", href: "/projects/pool-hall-site-map", img: "pool-hall-site-map.png", internal: true, featured: true },
+  { n: "02", name: "AI Site Selection Studio", kind: "Interactive Demo", desc: "Describe any site-selection objective in plain English to generate an interactive demographic, and competitor map. Includes a live St. Augustine pool hall example.", href: "/projects/pool-hall-site-map", img: "pool-hall-site-map.png", internal: true, featured: true },
   { n: "03", name: "PagePlayer", kind: "Web App", desc: "Listen To The Web", href: "https://page-player.replit.app/", img: "pageplayer.png" },
   { n: "04", name: "PolicyNuts", kind: "Web App", desc: "Crowdfunding Democracy", href: "https://policynuts.com/", img: "policynuts.png" },
   { n: "05", name: "WebRingo", kind: "Web App", desc: "A new webring model for rediscovering the open web.", href: "https://webringo.io/", img: "webringo.png" },

@@ -20,16 +20,16 @@ const EXAMPLES: ExamplePrompt[] = [
     region: "St. Augustine, FL",
     live: true,
     prompt:
-      "Find the best ZIP codes and highway corridors within 45 minutes of Butler Beach (St. Augustine, FL) to open a modern pool hall. Prioritize population growth since 2010, spending power after housing costs, affordable real estate, and gaps at least 10 miles from existing billiards rooms.",
-    signals: ["99 ZIP Codes (60 mi)", "25 Pool Halls (100 mi)", "2 Highway Corridors", "15 / 30 min Commute Rings"],
+      "Find the best ZIP codes within 60 miles of St. Augustine, FL to open a modern pool hall. Prioritize population growth since 2010, spending power after housing costs, affordable real estate, and gaps at least 10 miles from existing billiards rooms.",
+    signals: ["99 ZIP Codes (60 mi)", "25 Pool Halls (100 mi)", "Live Weight Sliders"],
   },
   {
     id: "coffee-roaster",
     label: "Coffee Roaster · Austin, TX",
     region: "Austin, TX",
     prompt:
-      "Identify high-growth neighborhoods within 25 minutes of downtown Austin for a specialty coffee roaster and bakery. Weight morning commuter corridors, household income above $95k, and gaps at least 2 miles from independent third-wave cafes.",
-    signals: ["Commuter Corridors", "Household Income > $95k", "2-Mile Competitor Gaps", "Retail Rent Proxy"],
+      "Identify high-growth neighborhoods within 25 minutes of downtown Austin for a specialty coffee roaster and bakery. Weight morning foot traffic, household income above $95k, and gaps at least 2 miles from independent third-wave cafes.",
+    signals: ["Morning Traffic", "Household Income > $95k", "2-Mile Competitor Gaps", "Retail Rent Proxy"],
   },
   {
     id: "pickleball",
@@ -44,7 +44,7 @@ const EXAMPLES: ExamplePrompt[] = [
     label: "Boutique Vet Clinic · Savannah, GA",
     region: "Savannah, GA",
     prompt:
-      "Find underserved suburban corridors within 30 minutes of historic Savannah for a modern veterinary clinic. Balance homeowner density, household income, 10-year growth, and distance from multi-doctor animal hospitals.",
+      "Find underserved suburban areas within 30 minutes of historic Savannah for a modern veterinary clinic. Balance homeowner density, household income, 10-year growth, and distance from multi-doctor animal hospitals.",
     signals: ["Suburban Growth", "Income After Housing", "10-Mile Catchments", "Competitor Mapping"],
   },
 ];
@@ -147,7 +147,7 @@ export default function PoolHallMap() {
                   rows={2}
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  placeholder="Describe the business, target region, commute limits, demographic factors, and competitor gaps you want to map..."
+                  placeholder="Describe the business, target region, travel limits, demographic factors, and competitor gaps you want to map..."
                   data-testid="input-site-prompt"
                   className="w-full bg-transparent px-4 pt-3 pb-2 text-sm md:text-[15px] leading-relaxed text-[#141414] placeholder:text-[#141414]/40 outline-none resize-none"
                 />
@@ -205,7 +205,7 @@ export default function PoolHallMap() {
                       "ZIP Demographics & Growth",
                       "Income After Housing",
                       "Competitor Locations & Gaps",
-                      "Commute Rings & Corridors",
+                      "Catchment Areas",
                     ]).join(" · ")}
                     .
                   </p>
@@ -236,8 +236,6 @@ export default function PoolHallMap() {
           <span>·</span>
           <span>25 Pool Halls</span>
           <span>·</span>
-          <span>2 Candidate Corridors</span>
-          <span>·</span>
           <span>Live Weight Sliders</span>
         </div>
       </div>
@@ -247,7 +245,7 @@ export default function PoolHallMap() {
           <div className="absolute inset-0 z-20 bg-[#141414]/70 backdrop-blur-[2px] flex items-center justify-center">
             <div className="bg-[#FBFAF8] text-[#141414] px-6 py-4 rounded-[3px] border border-[#141414] font-mono text-xs uppercase tracking-widest flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F25C05] animate-pulse" />
-              Analyzing demographics, competitors, and corridors...
+              Analyzing demographics, and competitors...
             </div>
           </div>
         )}
