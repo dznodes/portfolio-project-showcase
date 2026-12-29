@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Download, Linkedin, Github, FileText, Check } from "lucide-react";
 import { useSubmitContact } from "@workspace/api-client-react";
 import { useToast } from "@/hooks/use-toast";
+import { HireDialog } from "@/components/hire-dialog";
 
 const B = import.meta.env.BASE_URL;
 const MAP = `${B}projects/pool-hall-site-map/index.html`;
@@ -46,7 +47,7 @@ const Label = ({ children, dark }: { children: ReactNode; dark?: boolean }) => (
   </div>
 );
 
-function Nav() {
+function Nav({ onHire }: { onHire: () => void }) {
   return (
     <nav className="sticky top-0 z-50 bg-[#F2EFE9]/90 backdrop-blur border-b border-[#141414]/15">
       <div className="max-w-[1320px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
@@ -61,14 +62,14 @@ function Nav() {
         </div>
         <div className="flex gap-2">
           <a href={`${B}resume.pdf`} target="_blank" rel="noreferrer" data-testid="link-cv" className="hidden sm:flex items-center gap-2 font-mono text-xs uppercase tracking-widest border border-[#141414] px-3 py-2 rounded-[3px] hover:bg-[#141414] hover:text-[#F2EFE9] transition-colors"><Download className="w-3.5 h-3.5" />Download CV</a>
-          <a href="#contact" data-testid="button-hire" className="font-mono text-xs uppercase tracking-widest bg-[#F25C05] text-[#FBFAF8] px-4 py-2 rounded-[3px] hover:bg-[#141414] transition-colors">Hire Me</a>
+          <button type="button" onClick={onHire} data-testid="button-hire" className="font-mono text-xs uppercase tracking-widest bg-[#F25C05] text-[#FBFAF8] px-4 py-2 rounded-[3px] hover:bg-[#141414] transition-colors">Hire Me</button>
         </div>
       </div>
     </nav>
   );
 }
 
-function Hero() {
+function Hero({ onHire }: { onHire: () => void }) {
   return (
     <header id="top" className="relative overflow-hidden border-b border-[#141414]/15">
       <div className="max-w-[1320px] mx-auto px-5 md:px-8 pt-12 md:pt-16 grid md:grid-cols-12 gap-6 items-end">
@@ -92,7 +93,7 @@ function Hero() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" data-testid="button-view-projects" className="group flex items-center gap-2 bg-[#141414] text-[#F2EFE9] font-mono text-xs uppercase tracking-widest px-6 py-4 rounded-[3px] hover:bg-[#F25C05] transition-colors">View Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></a>
-              <a href="#contact" data-testid="button-work-together" className="font-mono text-xs uppercase tracking-widest px-6 py-4 rounded-[3px] border border-[#141414] hover:bg-[#FBFAF8] transition-colors">Work Together</a>
+              <button type="button" onClick={onHire} data-testid="button-work-together" className="font-mono text-xs uppercase tracking-widest px-6 py-4 rounded-[3px] border border-[#141414] hover:bg-[#FBFAF8] transition-colors">Work Together</button>
             </div>
           </motion.div>
         </div>
@@ -354,9 +355,12 @@ function Contact() {
 }
 
 export default function Home() {
+  const [hireOpen, setHireOpen] = useState(false);
+  const openHire = () => setHireOpen(true);
   return (
     <div className="min-h-[100dvh] bg-[#F2EFE9] text-[#141414]">
-      <Nav /><Hero /><About /><Projects /><Writing /><Contact />
+      <Nav onHire={openHire} /><Hero onHire={openHire} /><About /><Projects /><Writing /><Contact />
+      <HireDialog open={hireOpen} onOpenChange={setHireOpen} />
     </div>
   );
 }
